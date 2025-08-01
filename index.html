@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    <title>Rasasi Perfumes - Discover Your Scent</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        /* General Body and Font Styles */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #121212; /* Dark background */
+            color: #fff; /* White text */
+        }
+
+        /* Component Backgrounds */
+        .navbar, .card, .carousel, .filter-sort-section, footer {
+            background-color: #1e1e1e; /* Slightly lighter dark for components */
+        }
+
+        /* Navbar Specific Styles */
+        .navbar-brand {
+            font-weight: bold;
+            color: #f4c430; /* Rasasi's signature gold/yellow */
+            font-size: 1.8rem;
+        }
+        .nav-link {
+            color: #fff !important; /* White links */
+        }
+        .nav-link:hover {
+            color: #f4c430 !important; /* Gold on hover */
+        }
+        .dropdown-menu {
+            background-color: #1e1e1e; /* Dark dropdown background */
+            border: 1px solid #333; /* Subtle border */
+        }
+        .dropdown-item {
+            color: #fff; /* White dropdown items */
+        }
+        .dropdown-item:hover {
+            background-color: #333; /* Darker on hover */
+            color: #f4c430; /* Gold on hover */
+        }
+
+        /* Form Controls (Search, Selects) and Buttons */
+        .form-control, .btn {
+            background-color: #333; /* Darker input/button background */
+            color: #fff; /* White text */
+            border: 1px solid #555; /* Gray border */
+        }
+        .form-control::placeholder {
+            color: #aaa; /* Lighter placeholder text */
+        }
+        .btn-outline-warning {
+            color: #f4c430; /* Gold text */
+            border-color: #f4c430; /* Gold border */
+        }
+        .btn-outline-warning:hover {
+            background-color: #f4c430; /* Gold background on hover */
+            color: #121212; /* Dark text on hover */
+        }
+
+        /* Product Card Styles */
+        .card {
+            transition: transform 0.3s ease-in-out; /* Smooth hover effect */
+            cursor: pointer;
+            border: 1px solid #333; /* Subtle card border */
+            border-radius: 8px; /* Rounded corners */
+            overflow: hidden; /* Ensures image corners are also rounded */
+        }
+        .card:hover {
+            transform: scale(1.03); /* Slightly enlarge on hover */
+            box-shadow: 0 0 15px rgba(244, 196, 48, 0.4); /* Gold glow on hover */
+        }
+        .card-img-top {
+            width: 100%;
+            height: 250px; /* Fixed height for consistent card appearance */
+            object-fit: cover; /* Cover the area, crop if necessary */
+            border-bottom: 1px solid #333;
+        }
+        .card-title {
+            color: #f4c430; /* Highlight perfume names */
+            font-weight: bold;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+        .card-text {
+            color: #ccc; /* Lighter text for descriptions */
+            font-size: 0.9rem;
+        }
+        .card-body {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* Pushes button to bottom */
+        }
+        .card-body .btn {
+            align-self: flex-start; /* Align button to the left */
+            margin-top: auto; /* Push button to bottom */
+        }
+
+
+        /* Carousel Styles */
+        .carousel-inner {
+            max-height: 500px; /* Max height for carousel images */
+            border-radius: 8px; /* Rounded corners for carousel */
+            overflow: hidden;
+        }
+        .carousel-inner img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover; /* Cover the area, crop if necessary */
+            background-color: #f4f4f4; /* Fallback background */
+        }
+        /* Responsive Carousel Height */
+        @media (max-width: 768px) {
+            .carousel-inner img {
+                max-height: 300px;
+            }
+        }
+
+        /* Hero Title */
+        .hero-title {
+            font-family: 'Georgia', serif;
+            font-size: 3rem;
+            text-align: center;
+            color: #f4c430;
+            margin: 60px 0 20px;
+        }
+
+        /* Filter and Sort Section */
+        .filter-sort-section {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #333;
+            display: flex;
+            flex-wrap: wrap; /* Allow wrapping on small screens */
+            justify-content: center;
+            align-items: center;
+            gap: 15px; /* Space between elements */
+        }
+        .filter-sort-section label {
+            color: #fff;
+            margin-right: 5px; /* Reduce margin for better wrapping */
+            white-space: nowrap; /* Prevent label from breaking */
+        }
+        .filter-sort-section select {
+            width: 150px; /* Fixed width for consistency */
+            background-color: #333;
+            color: #fff;
+            border: 1px solid #555;
+            border-radius: 5px;
+            padding: 5px 10px;
+            appearance: none; /* Remove default arrow */
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            /* Custom arrow icon (SVG encoded) */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns=\'https://cms-assets.tutsplus.com/cdn-cgi/image/width=850/uploads/users/30/posts/29814/image/spot.jpg' viewBox=\'0 0 16 16\'%3E%3Cpath fill=\'white\' d=\'M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592c.86 0 1.319 1.013.753 1.658L8.753 11.14a.952.952 0 0 1-1.506 0z\'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 10px;
+        }
+        /* Adjust select width for smaller screens if needed */
+        @media (max-width: 576px) {
+            .filter-sort-section select {
+                width: 100%; /* Full width on extra small screens */
+            }
+        }
+
+
+        /* Footer Styles */
+        footer {
+            color: #bbb; /* Lighter gray text */
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 50px;
+            border-top: 1px solid #333; /* Separator line */
+            border-radius: 8px 8px 0 0; /* Rounded top corners */
+        }
+        footer a {
+            color: #f4c430; /* Gold links */
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline; /* Underline on hover */
+        }
+        .social-icons a {
+            color: #fff; /* White icons */
+            margin: 0 10px;
+            font-size: 1.5rem;
+            transition: color 0.3s; /* Smooth color transition */
+        }
+        .social-icons a:hover {
+            color: #f4c430; /* Gold on hover */
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Rasasi Perfumes</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home <span class="sr-only">(current)</span></a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownGender" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Shop By Gender
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdownGender">
+                            <a class="dropdown-item" href="#" data-filter-gender="Men">Men's</a>
+                            <a class="dropdown-item" href="#" data-filter-gender="Women">Women's</a>
+                            <a class="dropdown-item" href="#" data-filter-gender="Unisex">Unisex</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="#" data-filter-gender="All">All Genders</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownCollection" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Collections
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdownCollection">
+                            <a class="dropdown-item" href="#" data-filter-collection="Hawas">Hawas</a>
+                            <a class="dropdown-item" href="#" data-filter-collection="Qasamat">Qasamat</a>
+                            <a class="dropdown-item" href="#" data-filter-collection="La Yuqawam">La Yuqawam</a>
+                            <a class="dropdown-item" href="#" data-filter-collection="Attar">Attar</a>
+                            <a class="dropdown-item" href="#" data-filter-collection="Oud">Oud</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="#" data-filter-collection="All">View All Collections</a>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact</a>
+                    </li>
+                </ul>
+                
+            </div>
+        </div>
+    </nav>
+
+    <h1 class="hero-title">Rasasi Perfumes</h1>
+
+    <div class="container mt-4">
+        <input type="text" id="searchInput" class="form-control mb-4" placeholder="Search perfumes by name, description, or family...">
+
+        <div class="filter-sort-section d-flex flex-wrap justify-content-center align-items-center mb-5">
+            <label for="genderFilter">Gender:</label>
+            <select id="genderFilter" class="form-control">
+                <option value="All">All</option>
+                <option value="Men">Men's</option>
+                <option value="Women">Women's</option>
+                <option value="Unisex">Unisex</option>
+            </select>
+
+            <label for="familyFilter">Fragrance Family:</label>
+            <select id="familyFilter" class="form-control">
+                <option value="All">All</option>
+                <option value="Aromatic Aquatic">Aromatic Aquatic</option>
+                <option value="Oriental Woody">Oriental Woody</option>
+                <option value="Leather">Leather</option>
+                <option value="Spicy">Spicy</option>
+                <option value="Floral">Floral</option>
+                <option value="Fresh">Fresh</option>
+                <option value="Musky">Musky</option>
+                <option value="Aromatic Fougere">Aromatic Fougere</option>
+                <option value="Floral Woody Musk">Floral Woody Musk</option>
+                <option value="Oriental Floral">Oriental Floral</option>
+                <option value="Spicy Woody">Spicy Woody</option>
+                <option value="Oriental">Oriental</option>
+                </select>
+
+            <label for="sortOrder">Sort By:</label>
+            <select id="sortOrder" class="form-control">
+                <option value="name-asc">Name (A-Z)</option>
+                <option value="name-desc">Name (Z-A)</option>
+                </select>
+        </div>
+
+        <div id="carouselExampleIndicators" class="carousel slide mb-5" data-ride="carousel">
+            <ol class="carousel-indicators">
+                <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+                <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+                <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+                <li data-target="#carouselExampleIndicators" data-slide-to="3"></li>
+                <li data-target="#carouselExampleIndicators" data-slide-to="4"></li>
+                <li data-target="#carouselExampleIndicators" data-slide-to="5"></li>
+                <li data-target="#carouselExampleIndicators" data-slide-to="6"></li>
+            </ol>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="https://momperfume.in/cdn/shop/files/rn-image_picker_lib_temp_28ef5034-295b-45b6-983d-0ef677d6bf4e.jpg?v=1753204715" class="d-block w-100" alt="Hawas for Him">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://www.perfumenetwork.in/cdn/shop/files/rasana_2048x.png?v=1693814838" class="d-block w-100" alt="Qasamat Rasana">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://halalsauda.com/cdn/shop/products/RasasiShuhrah4.jpg?v=1700311188" class="d-block w-100" alt="Shuhrah Pour Homme">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://belvish.com/cdn/shop/products/Rasasi-_E2_80_93-La-Yuqawam-Pour-Homme-EDP.jpg?v=1705608738" class="d-block w-100" alt="La Yuqawam Pour Homme">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://www.naazperfumes.com/uploads/products/1619548978.60885b3220343.JPG" class="d-block w-100" alt="Boruzz Hareem Al Sulta">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-gUgYqytWTh9tEE-S4EN7jDp8xLccLnSNmQ&s" class="d-block w-100" alt="Daarej">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhs7pKP5P3o5gb9KAuNJJHoIJ8UZSOMoZTzA&s" class="d-block w-100" alt="Ashaar">
+                </div>
+            </div>
+            <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="sr-only">Previous</span>
+            </a>
+            <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="sr-only">Next</span>
+            </a>
+        </div>
+
+        <div class="row" id="perfumeGrid"></div>
+    </div>
+
+    <footer>
+        <p><strong>About Rasasi:</strong> Rasasi Perfumes is a legacy fragrance brand from the UAE, renowned for crafting exquisite oriental and western perfumes since 1979. We aim to bring their timeless scents closer to you in Udupi, Karnataka.</p>
+        <p>Contact: <a href="mailto:support@rasasiudupi.com">support@rasasiudupi.com</a></p>
+        <div class="social-icons mt-3">
+            <a href="https://www.facebook.com/RasasiPerfumesOfficial/" target="_blank" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-facebook" viewBox="0 0 16 16"              <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.953h-1.005c-.988 0-1.284.624-1.284 1.25V8.05h2.22l-.355 2.002H9.5V16c3.824-.604 6.75-3.934 6.75-7.951"/>            </svg></a>
+            <a href="https://www.instagram.com/rasasiparfums/" target="_blank" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">            <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.269.087 3.85.048 4.703.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.509.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.432-.174 1.941-.372.526-.205.972-.478 1.417-.923.445-.444.719-.89.923-1.416.198-.509.333-1.09.372-1.942C15.99 12.445 16 12.173 16 10s-.01-2.445-.048-3.298c-.04-.851-.175-1.432-.372-1.941a3.919 3.919 0 0 0-.923-1.417A3.926 3.926 0 0 0 13.24 0.42c-.51-.198-1.091-.333-1.942-.372C10.445.01 10.173 0 8 0zm0 1.5c2.16 0 2.414.01 3.247.047.85.039 1.258.196 1.456.279.31.123.581.294.825.538.245.245.416.517.538.825.083.198.24.607.279 1.456.037.833.047 1.087.047 3.247s-.01 2.414-.047 3.247c-.039.85-.196 1.257-.279 1.456a2.66 2.66 0 0 1-.538.825 2.66 2.66 0 0 1-.825.538c-.198.083-.607.24-1.456.279-.833.037-1.087.047-3.247.047s-2.414-.01-3.247-.047c-.85-.039-1.257-.196-1.456-.279a2.66 2.66 0 0 1-.825-.538 2.66 2.66 0 0 1-.538-.825c-.083-.198-.24-.607-.279-1.456C1.51 10.445 1.5 10.173 1.5 8s.01-2.445.047-3.247c.039-.85.196-1.257.279-1.456a2.66 2.66 0 0 1 .538-.825 2.66 2.66 0 0 1 .825-.538c.198-.083.607-.24 1.456-.279C5.555 1.51 5.827 1.5 8 1.5z"/>             <path d="M8 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m0 1a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9m5.214-8.266a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5"/>            </svg></a>
+            <a href="https://www.youtube.com/@RasasiPerfumesOfficial" target="_blank" aria-label="YouTube"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-youtube" viewBox="0 0 16 16">             <path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402A2.01 2.01 0 0 1 15.917 8c0 .114-.002.227-.006.34-.01.44-.047.84-.107 1.2-.101.38-.264.65-.479.818-.201.14-.49.23-.795.272-.94.004-4.987.036-6.11.339A2.01 2.01 0 0 1 8 12.999c-.115 0-.229-.002-.343-.006-.44-.01-.84-.047-1.2-.107-.38-.101-.65-.264-.818-.479-.14-.201-.23-.49-.272-.795C.01 10.99 0 8.822 0 8s.01-2.99.047-3.11c.04-.851.196-1.257.279-1.456a2.66 2.66 0 0 1-.538-.825 2.66 2.66 0 0 1-.825-.538c-.083-.198-.24-.607-.279-1.456C1.51 10.445 1.5 10.173 1.5 8s.01-2.445.047-3.247c.039-.85.196-1.257.279-1.456a2.66 2.66 0 0 1 .538-.825 2.66 2.66 0 0 1 .825-.538c-.198-.083.607-.24 1.456-.279C5.555 1.51 5.827 1.5 8 1.5z"/>           </svg></a>
+        </div>
+        <p>© 2025 Rasasi Perfumes Unofficial Fan Site. All trademarks belong to their respective owners.</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const perfumes = [
+            {
+                name: "Hawas for Him",
+                image: "https://momperfume.in/cdn/shop/files/rn-image_picker_lib_temp_28ef5034-295b-45b6-983d-0ef677d6bf4e.jpg?v=1753204715",
+                link: "https://www.perfumenetwork.in/products/buy-rasasi-hawas-pour-homme-online?_pos=5&_sid=94d3dc56c&_ss=r",
+                gender: "Men",
+                family: "Aromatic Aquatic",
+                collection: "Hawas",
+                description: "A fresh and vibrant aquatic scent perfect for the modern man. Hawas blends cinnamon, bergamot, orange blossom, grey amber and sandalwood to create an olfactory masterpiece."
+            },
+            {
+                name: "Qasamat Rasana",
+                image: "https://www.perfumenetwork.in/cdn/shop/files/rasana_2048x.png?v=1693814838",
+                link: "https://rasasistore.com/products/fs338004",
+                gender: "Unisex",
+                family: "Oriental Woody",
+                collection: "Qasamat",
+                description: "An elegant blend of amber, rose, and woody notes for a captivating presence. Rasana is inspired by the rich traditions of the Middle East, with a contemporary twist."
+            },
+            {
+                name: "Shuhrah Pour Homme",
+                image: "https://halalsauda.com/cdn/shop/products/RasasiShuhrah4.jpg?v=1700311188",
+                link: "https://www.perfumenetwork.in/products/shuhrah-pour-homme?_pos=3&_sid=94d3dc56c&_ss=r",
+                gender: "Men",
+                family: "Spicy",
+                collection: "Shuhrah",
+                description: "A unique and daring scent known for its smoky, woody, and leathery accords. Shuhrah is a strong statement for those who dare to be different."
+            },
+            {
+                name: "La Yuqawam Pour Homme",
+                image: "https://belvish.com/cdn/shop/products/Rasasi-_E2_80_93-La-Yuqawam-Pour-Homme-EDP.jpg?v=1705608738",
+                link: "https://www.perfumenetwork.in/products/la-yuqawam-pour-homme?_pos=1&_sid=25d4b0df5&_ss=r",
+                gender: "Men",
+                family: "Leather",
+                collection: "La Yuqawam",
+                description: "A luxurious and intense leather fragrance, highly praised for its rich raspberry and saffron notes. It's a signature scent for sophistication."
+            },
+            {
+                name: "Boruzz Hareem Al Sultan",
+                image: "https://www.naazperfumes.com/uploads/products/1619548978.60885b3220343.JPG",
+                link: "https://www.naazperfumes.com/product/hareem-al-sultan-gold-35ml?srsltid=AfmBOorPv8dDk3VDy-4RUPqCQrQ5xEr_i1RVhVJ1Q_0ea7Z_2LjH-PeW",
+                gender: "Women",
+                family: "Oriental Floral",
+                collection: "Boruzz",
+                description: "An opulent and majestic floral oriental fragrance, embodying elegance and regality. A scent fit for royalty, with deep, intoxicating notes."
+            },
+            {
+                name: "Daarej",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-gUgYqytWTh9tEE-S4EN7jDp8xLccLnSNmQ&s",
+                link: "https://www.perfumenetwork.in/products/daarej-pour-homme?_pos=1&_sid=94d3dc56c&_ss=r",
+                gender: "Men",
+                family: "Spicy Woody",
+                collection: "Classic",
+                description: "A captivating and alluring fragrance that balances spicy and woody notes with a hint of warmth. Perfect for evening wear."
+            },
+            {
+                name: "Ashaar",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhs7pKP5P3o5gb9KAuNJJHoIJ8UZSOMoZTzA&s",
+                link: "https://www.flipkart.com/rasasi-ashaar-eau-de-parfum-100-ml/p/itmf3wgnpspm43by",
+                gender: "Unisex",
+                family: "Musky Floral",
+                collection: "Classic",
+                description: "A poetic blend of musky and floral notes, creating a soft yet profound aroma. Ashaar is a versatile scent for any occasion."
+            },
+            {
+                name: "Al Wisam Day",
+                image: "https://aarfragrances.com/public/uploads/all/QwMwhUwWWH6BdpqUe5zlUvnUd94T5XZQ32u4jglI.jpg",
+                link: "https://www.perfumenetwork.in/products/al-wisam-day-pour-homme?_pos=1&_sid=ea49a1f67&_ss=r",
+                gender: "Men",
+                family: "Aromatic Fougere",
+                collection: "Al Wisam",
+                description: "A sophisticated and invigorating fragrance, ideal for daily wear. It's fresh, clean, and subtly masculine."
+            },
+            {
+                name: "Attar Al Mohabba Women",
+                image: "https://aarfragrances.com/public/uploads/all/ZKLbrv0mIarqBGDqMVGmd9YMjd6nPj6mLQJbySP7.jpg",
+                link: "https://www.flipkart.com/rasasi-attar-al-mohabba-pour-femme-eau-de-parfum-45-ml-parfum/p/itmef2dc544a58e1",
+                gender: "Women",
+                family: "Floral Woody Musk",
+                collection: "Attar",
+                description: "A beautiful attar with notes of rose, jasmine, and musk. A traditional yet modern interpretation of love in a bottle."
+            },
+            {
+                name: "Khaltat Al Khasa",
+                image: "https://m.media-amazon.com/images/I/51MkOCvy2KL.jpg",
+                link: "https://www.perfumenetwork.in/products/rasasi-khaltat-al-khasa-ma-dhan-al-oudh-eau-de-parfum?_pos=1&_sid=ac13d48e2&_ss=r",
+                gender: "Unisex",
+                family: "Oriental",
+                collection: "Oud",
+                description: "A rich and complex oriental blend, featuring oud, amber, and exotic spices. A truly unique and long-lasting scent."
+            }
+            // If you had more perfumes in your older code, you can paste them here
+            // using the same format.
+        ];
+
+        const grid = document.getElementById("perfumeGrid");
+        const searchInput = document.getElementById("searchInput");
+        const genderFilter = document.getElementById("genderFilter");
+        const familyFilter = document.getElementById("familyFilter");
+        const sortOrder = document.getElementById("sortOrder");
+
+        function displayPerfumes() {
+            grid.innerHTML = ""; // Clear existing perfumes
+
+            let filteredAndSortedPerfumes = [...perfumes]; // Create a copy to manipulate
+
+            // Apply Search Filter
+            const searchTerm = searchInput.value.toLowerCase();
+            if (searchTerm) {
+                filteredAndSortedPerfumes = filteredAndSortedPerfumes.filter(p =>
+                    p.name.toLowerCase().includes(searchTerm) ||
+                    p.description.toLowerCase().includes(searchTerm) ||
+                    p.family.toLowerCase().includes(searchTerm) ||
+                    p.collection.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            // Apply Gender Filter
+            const selectedGender = genderFilter.value;
+            if (selectedGender !== "All") {
+                filteredAndSortedPerfumes = filteredAndSortedPerfumes.filter(p => p.gender === selectedGender);
+            }
+
+            // Apply Fragrance Family Filter
+            const selectedFamily = familyFilter.value;
+            if (selectedFamily !== "All") {
+                filteredAndSortedPerfumes = filteredAndSortedPerfumes.filter(p => p.family === selectedFamily);
+            }
+
+            // Apply Sort Order
+            const currentSortOrder = sortOrder.value;
+            if (currentSortOrder === "name-asc") {
+                filteredAndSortedPerfumes.sort((a, b) => a.name.localeCompare(b.name));
+            } else if (currentSortOrder === "name-desc") {
+                filteredAndSortedPerfumes.sort((a, b) => b.name.localeCompare(a.name));
+            }
+            // Add price sorting logic here when you add price data
+
+            if (filteredAndSortedPerfumes.length === 0) {
+                grid.innerHTML = '<div class="col-12 text-center text-muted py-5">No perfumes found matching your criteria. Try adjusting your filters.</div>';
+                return;
+            }
+
+            filteredAndSortedPerfumes.forEach(p => {
+                const col = document.createElement("div");
+                col.className = "col-md-4 mb-4";
+                col.innerHTML = `
+                    <div class="card h-100">
+                        <img src="${p.image}" class="card-img-top" alt="${p.name}">
+                        <div class="card-body">
+                            <h5 class="card-title">${p.name}</h5>
+                            <p class="card-text">${p.description}</p>
+                            <p class="card-text"><small>Gender: ${p.gender} | Family: ${p.family}</small></p>
+                            <a href="${p.link}" target="_blank" class="btn btn-sm btn-outline-warning mt-2">Buy Now</a>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(col);
+            });
+        }
+
+        // Event Listeners for search, filter, and sort
+        searchInput.addEventListener("input", displayPerfumes);
+        genderFilter.addEventListener("change", displayPerfumes);
+        familyFilter.addEventListener("change", displayPerfumes);
+        sortOrder.addEventListener("change", displayPerfumes);
+
+        // Event Listeners for Navbar dropdown filters (these update the main select elements)
+        document.querySelectorAll('.dropdown-item[data-filter-gender]').forEach(item => {
+            item.addEventListener('click', function(event) {
+                event.preventDefault();
+                const gender = this.getAttribute('data-filter-gender');
+                genderFilter.value = gender; // Set the main gender filter dropdown
+                displayPerfumes(); // Refresh display
+                // Close the navbar collapse on mobile after selection for better UX
+                $('.navbar-collapse').collapse('hide');
+            });
+        });
+
+        document.querySelectorAll('.dropdown-item[data-filter-collection]').forEach(item => {
+            item.addEventListener('click', function(event) {
+                event.preventDefault();
+                const collection = this.getAttribute('data-filter-collection');
+                if (collection === "All") {
+                    genderFilter.value = "All"; // Reset gender filter
+                    familyFilter.value = "All"; // Reset family filter
+                }
+                console.log("Navbar selected collection:", collection); // For debugging
+                displayPerfumes(); // Refresh display based on current filters
+                $('.navbar-collapse').collapse('hide');
+            });
+        });
+
+        // Initial display of perfumes when the page loads
+        displayPerfumes();
+    </script>
+</body>
+</html>
